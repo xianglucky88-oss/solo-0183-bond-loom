@@ -20,3 +20,9 @@ from .rounding import round_train
 from .sliceops import condition
 from .sweep import left_normalize
 from .train import Train
+
+from .least_squares import solve_least_squares
+from .operator_algebra import adjoint, apply_operator, combine_operators, compose_operators
+from .operator_dense import from_matrix, operator_entry, to_matrix
+from .operator_report import round_operator
+from .operators import Operator, diagonal_operator, identity_operator, separable_operator

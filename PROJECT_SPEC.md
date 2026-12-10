@@ -1,14 +1,14 @@
 # 张量列车压缩与收缩
 
-对稠密小张量逐轴分解并裁剪连接秩，交付误差账本、可复算重构和无需展开的内积、切片与边际。
+对高阶数组进行张量列车压缩和收缩；在低秩表示上构造、复合和应用矩阵乘积算子并求解秩约束最小二乘。
 
 ## 输入与输出
 
-`Dense` 接收行主序小张量，`compress` 返回张量列车和逐轴裁剪信息。`round_train`、`condition`、`marginal`、`axis_gram` 等可在链表示上继续操作。
+`Dense` 接收行主序小张量，`compress` 返回张量列车和逐轴裁剪信息。`round_train`、`condition`、`marginal`、`axis_gram` 等可在链表示上继续操作。 `Operator` 为每个物理位置保留独立的输入和输出轴。`apply_operator`、`compose_operators`、`adjoint` 与 `round_operator` 提供逐核代数，`solve_least_squares` 直接求秩约束最小二乘。
 
 ## 计算约定
 
-每个核心使用 `(左连接, 物理长度, 右连接)` 轴序，链的端点秩为 1。逐轴 Jacobi 薄 SVD 分解展开矩阵并按局部误差预算裁剪。全链报表按各截断范数平方和开根计算，浮点重构误差可另行核对。
+每个核心使用 `(左连接, 物理长度, 右连接)` 轴序，链的端点秩为 1。逐轴 Jacobi 薄 SVD 分解展开矩阵并按局部误差预算裁剪。全链报表按各截断范数平方和开根计算，浮点重构误差可另行核对。 矩阵导入导出使用行主序，每个核心的合成物理索引为输出坐标乘该轴输入长度再加输入坐标。逐核收缩分别限制临时核心和乘积项数。截断由 Frobenius 账本计量，最小二乘试步使用原算子重新验证残差并明确记录停止原因。
 
 ## 数值及资源边界
 
@@ -33,10 +33,15 @@
 | `bondloom/inner.py` | Transfer matrices contract two trains without a dense tensor. | inner |
 | `bondloom/interchange.py` | Versioned interchange for core arrays with explicit bond dimensions. | encode, decode |
 | `bondloom/jacobi.py` | One-sided Jacobi orthogonalization avoids squaring the condition number. | orthogonalize |
+| `bondloom/least_squares.py` | Rank-capped least squares with accepted steps tested against the original operator. | LeastSquaresStep, LeastSquares, solve_least_squares |
 | `bondloom/marginal.py` | Contract selected physical axes against signed weights. | marginal |
 | `bondloom/materialize.py` | Bound reconstruction independently of the compact train size. | materialize |
 | `bondloom/matrix.py` | Small real matrix products and reshaping for bond transforms. | rows, transpose, multiply, flat |
 | `bondloom/norm.py` | Inspect train norm and differences under consistent coordinates. | norm, distance |
+| `bondloom/operator_algebra.py` | Contract operator bonds and physical channels without expanding global matrices. | adjoint, apply_operator, compose_operators, combine_operators |
+| `bondloom/operator_dense.py` | Import and export small matrices with explicit row-major axis ordering. | operator_entry, from_matrix, to_matrix |
+| `bondloom/operator_report.py` | Compression reports for operator algebra retain physical axis metadata. | OperatorCompression, round_operator |
+| `bondloom/operators.py` | Paired physical input and output axes for matrix-product operators. | paired_shape, Operator, separable_operator, identity_operator, diagonal_operator |
 | `bondloom/orthogonality.py` | Measure deviations of left and right unfolded basis Gram matrices. | orthogonality |
 | `bondloom/permute.py` | Transpose dense input while preserving old-to-new coordinate meaning. | permute |
 | `bondloom/probes.py` | Evaluate sparse external coordinate sets with shared prefix contractions. | probe |

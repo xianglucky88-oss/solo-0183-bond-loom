@@ -127,6 +127,16 @@
       ]
     },
     {
+      "id": "least_squares",
+      "path": "bondloom/least_squares.py",
+      "responsibility": "Rank-capped least squares with accepted steps tested against the original operator.",
+      "entries": [
+        "LeastSquaresStep",
+        "LeastSquares",
+        "solve_least_squares"
+      ]
+    },
+    {
       "id": "marginal",
       "path": "bondloom/marginal.py",
       "responsibility": "Contract selected physical axes against signed weights.",
@@ -160,6 +170,48 @@
       "entries": [
         "norm",
         "distance"
+      ]
+    },
+    {
+      "id": "operator_algebra",
+      "path": "bondloom/operator_algebra.py",
+      "responsibility": "Contract operator bonds and physical channels without expanding global matrices.",
+      "entries": [
+        "adjoint",
+        "apply_operator",
+        "compose_operators",
+        "combine_operators"
+      ]
+    },
+    {
+      "id": "operator_dense",
+      "path": "bondloom/operator_dense.py",
+      "responsibility": "Import and export small matrices with explicit row-major axis ordering.",
+      "entries": [
+        "operator_entry",
+        "from_matrix",
+        "to_matrix"
+      ]
+    },
+    {
+      "id": "operator_report",
+      "path": "bondloom/operator_report.py",
+      "responsibility": "Compression reports for operator algebra retain physical axis metadata.",
+      "entries": [
+        "OperatorCompression",
+        "round_operator"
+      ]
+    },
+    {
+      "id": "operators",
+      "path": "bondloom/operators.py",
+      "responsibility": "Paired physical input and output axes for matrix-product operators.",
+      "entries": [
+        "paired_shape",
+        "Operator",
+        "separable_operator",
+        "identity_operator",
+        "diagonal_operator"
       ]
     },
     {
@@ -470,6 +522,77 @@
       "success": "先以输出形状检查读块预算",
       "failure": "超限拒绝重构",
       "verification": "python3 -m examples.workflows output-limit"
+    },
+    {
+      "id": "matrix-pairing",
+      "name": "矩形矩阵按物理轴配对导入和导出",
+      "entry": "examples.workflows.matrix_pairing",
+      "module_ids": [
+        "operators",
+        "operator_dense",
+        "operator_report",
+        "decompose"
+      ],
+      "steps": [
+        "运行 matrix-pairing 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "矩形矩阵按物理轴配对导入和导出，保持行列坐标身份",
+      "failure": "按合成维直接 reshape 导致坐标错置",
+      "verification": "python3 -m examples.workflows matrix-pairing"
+    },
+    {
+      "id": "operator-composition",
+      "name": "逐核复合及应用矩阵乘积算子",
+      "entry": "examples.workflows.operator_composition",
+      "module_ids": [
+        "operator_algebra",
+        "operators",
+        "core",
+        "train"
+      ],
+      "steps": [
+        "运行 operator-composition 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "逐核复合及应用矩阵乘积算子，核对连接秩与收缩结果",
+      "failure": "把中间输入轴保留为外部结果轴",
+      "verification": "python3 -m examples.workflows operator-composition"
+    },
+    {
+      "id": "adjoint-identity",
+      "name": "矩形伴随满足内积恒等式",
+      "entry": "examples.workflows.adjoint_identity",
+      "module_ids": [
+        "operator_algebra",
+        "operators",
+        "inner"
+      ],
+      "steps": [
+        "运行 adjoint-identity 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "矩形伴随满足内积恒等式，逐核切换输入和输出",
+      "failure": "只转置张量核心的连接轴",
+      "verification": "python3 -m examples.workflows adjoint-identity"
+    },
+    {
+      "id": "compressed-inverse",
+      "name": "秩约束下求最小二乘",
+      "entry": "examples.workflows.compressed_inverse",
+      "module_ids": [
+        "least_squares",
+        "operator_algebra",
+        "rounding",
+        "sweep"
+      ],
+      "steps": [
+        "运行 compressed-inverse 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "秩约束下求最小二乘，并逐步以原算子验证残差下降",
+      "failure": "以压缩试步的估计下降替代实际残差",
+      "verification": "python3 -m examples.workflows compressed-inverse"
     }
   ],
   "complexity": {
@@ -483,7 +606,11 @@
       "稀疏坐标探测",
       "签名边际",
       "物理轴 Gram",
-      "链上块算术"
+      "链上块算术",
+      "矩阵乘积算子",
+      "矩形坐标配对",
+      "算子伴随与复合",
+      "秩受限最小二乘"
     ]
   }
 }

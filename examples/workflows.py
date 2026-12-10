@@ -129,9 +129,60 @@ def output_limit():
     raise AssertionError('ignored reconstruction limit')
 
 
+
+def _operator_pair():
+    from bondloom import separable_operator
+
+    outer = separable_operator((((1, 2), (3, -1)), ((1,), (2,))))
+    inner = separable_operator((((2,), (1,)), ((3, 4),)))
+    return outer, inner
+
+
+def matrix_pairing():
+    from bondloom import from_matrix, to_matrix
+
+    matrix = ((1, 2), (3, 4), (5, 6), (7, 8))
+    operator = from_matrix(matrix, (2, 2), (2, 1)).operator
+    observed = to_matrix(operator)
+    assert max(abs(a - b) for x, y in zip(matrix, observed) for a, b in zip(x, y)) < 1e-10
+    return operator.input_shape, operator.output_shape, operator.ranks
+
+
+def operator_composition():
+    from bondloom import Dense, apply_operator, compose_operators, compress, materialize
+
+    outer, inner = _operator_pair()
+    vector = compress(Dense((1, 2), (2, -1))).train
+    composed = materialize(apply_operator(compose_operators(outer, inner), vector)).values
+    assert max(abs(a - b) for a, b in zip(composed, (8, 16, 10, 20))) < 1e-10
+    return composed
+
+
+def adjoint_identity():
+    from bondloom import Dense, adjoint, apply_operator, compress, inner
+
+    operator, _ = _operator_pair()
+    x = compress(Dense((2, 1), (3, 2))).train
+    y = compress(Dense((2, 2), (1, 2, 1, -2))).train
+    left, right = inner(apply_operator(operator, x), y), inner(x, apply_operator(adjoint(operator), y))
+    assert abs(left - right) < 1e-10
+    return left, right
+
+
+def compressed_inverse():
+    from bondloom import Dense, compress, materialize, separable_operator, solve_least_squares
+
+    operator = separable_operator((((0, 2), (2, 0)), ((1, 0), (0, -1))))
+    rhs = compress(Dense((2, 2), (6, -8, 2, -4))).train
+    result = solve_least_squares(operator, rhs, rank_cap=2)
+    values = materialize(result.train).values
+    assert max(abs(a - b) for a, b in zip(values, (1, 2, 3, 4))) < 1e-9
+    return result.stop, result.steps[-1].residual, values
+
 WORKFLOWS = (decomposition, hard_rank, coordinate_probes, conditioned, weighted_marginal, gram_matrix,
              arithmetic, rounded, reorder_and_read, zero_chain, output_limit)
 
+WORKFLOWS += (matrix_pairing, operator_composition, adjoint_identity, compressed_inverse,)
 
 def main():
     from argparse import ArgumentParser
