@@ -1,0 +1,489 @@
+{
+  "name": "solo-0183-bond-loom",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "addition",
+      "path": "bondloom/addition.py",
+      "responsibility": "Direct sum bonds implement an exact linear combination.",
+      "entries": [
+        "combine"
+      ]
+    },
+    {
+      "id": "axes",
+      "path": "bondloom/axes.py",
+      "responsibility": "Axis identity, row-major strides and shape resource limits.",
+      "entries": [
+        "shape_of",
+        "coordinates",
+        "strides"
+      ]
+    },
+    {
+      "id": "blocks",
+      "path": "bondloom/blocks.py",
+      "responsibility": "Read a bounded rectangular block without allocating outside coordinates.",
+      "entries": [
+        "read_block"
+      ]
+    },
+    {
+      "id": "contract",
+      "path": "bondloom/contract.py",
+      "responsibility": "Core-vector contraction along the left or right boundary.",
+      "entries": [
+        "push",
+        "pull"
+      ]
+    },
+    {
+      "id": "controls",
+      "path": "bondloom/controls.py",
+      "responsibility": "Resolve per-bond rank and absolute or relative error budgets.",
+      "entries": [
+        "controls"
+      ]
+    },
+    {
+      "id": "core",
+      "path": "bondloom/core.py",
+      "responsibility": "A train core is indexed as left bond, physical coordinate, right bond.",
+      "entries": [
+        "Core"
+      ]
+    },
+    {
+      "id": "decompose",
+      "path": "bondloom/decompose.py",
+      "responsibility": "Successive TT-SVD with a global Frobenius truncation budget.",
+      "entries": [
+        "compress"
+      ]
+    },
+    {
+      "id": "dense",
+      "path": "bondloom/dense.py",
+      "responsibility": "Bounded dense input with validated, finite row-major entries.",
+      "entries": [
+        "Dense"
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "path": "bondloom/diagnostics.py",
+      "responsibility": "Compare dense residual evidence with the truncation report.",
+      "entries": [
+        "audit"
+      ]
+    },
+    {
+      "id": "entry",
+      "path": "bondloom/entry.py",
+      "responsibility": "Access an individual value without expanding unrelated coordinates.",
+      "entries": [
+        "value_at"
+      ]
+    },
+    {
+      "id": "gram",
+      "path": "bondloom/gram.py",
+      "responsibility": "Physical-axis Gram contracts matching environments with one free axis.",
+      "entries": [
+        "axis_gram"
+      ]
+    },
+    {
+      "id": "hadamard",
+      "path": "bondloom/hadamard.py",
+      "responsibility": "Pointwise product with Kronecker bonds and explicit allocation guard.",
+      "entries": [
+        "product_train"
+      ]
+    },
+    {
+      "id": "inner",
+      "path": "bondloom/inner.py",
+      "responsibility": "Transfer matrices contract two trains without a dense tensor.",
+      "entries": [
+        "inner"
+      ]
+    },
+    {
+      "id": "interchange",
+      "path": "bondloom/interchange.py",
+      "responsibility": "Versioned interchange for core arrays with explicit bond dimensions.",
+      "entries": [
+        "encode",
+        "decode"
+      ]
+    },
+    {
+      "id": "jacobi",
+      "path": "bondloom/jacobi.py",
+      "responsibility": "One-sided Jacobi orthogonalization avoids squaring the condition number.",
+      "entries": [
+        "orthogonalize"
+      ]
+    },
+    {
+      "id": "marginal",
+      "path": "bondloom/marginal.py",
+      "responsibility": "Contract selected physical axes against signed weights.",
+      "entries": [
+        "marginal"
+      ]
+    },
+    {
+      "id": "materialize",
+      "path": "bondloom/materialize.py",
+      "responsibility": "Bound reconstruction independently of the compact train size.",
+      "entries": [
+        "materialize"
+      ]
+    },
+    {
+      "id": "matrix",
+      "path": "bondloom/matrix.py",
+      "responsibility": "Small real matrix products and reshaping for bond transforms.",
+      "entries": [
+        "rows",
+        "transpose",
+        "multiply",
+        "flat"
+      ]
+    },
+    {
+      "id": "norm",
+      "path": "bondloom/norm.py",
+      "responsibility": "Inspect train norm and differences under consistent coordinates.",
+      "entries": [
+        "norm",
+        "distance"
+      ]
+    },
+    {
+      "id": "orthogonality",
+      "path": "bondloom/orthogonality.py",
+      "responsibility": "Measure deviations of left and right unfolded basis Gram matrices.",
+      "entries": [
+        "orthogonality"
+      ]
+    },
+    {
+      "id": "permute",
+      "path": "bondloom/permute.py",
+      "responsibility": "Transpose dense input while preserving old-to-new coordinate meaning.",
+      "entries": [
+        "permute"
+      ]
+    },
+    {
+      "id": "probes",
+      "path": "bondloom/probes.py",
+      "responsibility": "Evaluate sparse external coordinate sets with shared prefix contractions.",
+      "entries": [
+        "probe"
+      ]
+    },
+    {
+      "id": "profile",
+      "path": "bondloom/profile.py",
+      "responsibility": "Compare compression options in the coordinates of the same input.",
+      "entries": [
+        "rank_profile"
+      ]
+    },
+    {
+      "id": "rank",
+      "path": "bondloom/rank.py",
+      "responsibility": "Choose the smallest feasible prefix and track a rank cap separately.",
+      "entries": [
+        "select"
+      ]
+    },
+    {
+      "id": "report",
+      "path": "bondloom/report.py",
+      "responsibility": "Truncation accounting follows original axis order.",
+      "entries": [
+        "Cut",
+        "Compression"
+      ]
+    },
+    {
+      "id": "right_cut",
+      "path": "bondloom/right_cut.py",
+      "responsibility": "Truncate a right-normalized core and return its left transfer.",
+      "entries": [
+        "cut_right"
+      ]
+    },
+    {
+      "id": "rounding",
+      "path": "bondloom/rounding.py",
+      "responsibility": "Recompress a train by alternating orthogonal normalization and right cuts.",
+      "entries": [
+        "round_train"
+      ]
+    },
+    {
+      "id": "sliceops",
+      "path": "bondloom/sliceops.py",
+      "responsibility": "Fix coordinates using transfer matrices and close eliminated bonds.",
+      "entries": [
+        "condition"
+      ]
+    },
+    {
+      "id": "svd",
+      "path": "bondloom/svd.py",
+      "responsibility": "Thin SVD work on the smaller side of a bounded unfolding.",
+      "entries": [
+        "SVD",
+        "thin_svd"
+      ]
+    },
+    {
+      "id": "sweep",
+      "path": "bondloom/sweep.py",
+      "responsibility": "Move the orthogonality center right by absorbing the local remainder.",
+      "entries": [
+        "left_normalize"
+      ]
+    },
+    {
+      "id": "train",
+      "path": "bondloom/train.py",
+      "responsibility": "Validated bond adjacency with unit boundary ranks.",
+      "entries": [
+        "Train"
+      ]
+    },
+    {
+      "id": "unfolding",
+      "path": "bondloom/unfolding.py",
+      "responsibility": "Reshape and partition a single SVD for left-to-right TT-SVD.",
+      "entries": [
+        "cut_left"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "decomposition",
+      "name": "矩形张量恢复并检查左正交",
+      "entry": "examples.workflows.decomposition",
+      "module_ids": [
+        "decompose",
+        "unfolding",
+        "jacobi",
+        "svd",
+        "diagnostics"
+      ],
+      "steps": [
+        "运行 decomposition 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "矩形张量恢复并检查左正交",
+      "failure": "重构误差和截断累计分开",
+      "verification": "python3 -m examples.workflows decomposition"
+    },
+    {
+      "id": "hard-rank",
+      "name": "秩上限下报告真实解和损失",
+      "entry": "examples.workflows.hard_rank",
+      "module_ids": [
+        "profile",
+        "decompose",
+        "rank",
+        "report",
+        "diagnostics"
+      ],
+      "steps": [
+        "运行 hard-rank 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "秩上限下报告真实解和损失",
+      "failure": "秩限制导致精度指标未达成",
+      "verification": "python3 -m examples.workflows hard-rank"
+    },
+    {
+      "id": "coordinate-probes",
+      "name": "共享前缀计算顺序与逐点结果一致",
+      "entry": "examples.workflows.coordinate_probes",
+      "module_ids": [
+        "probes",
+        "axes",
+        "entry",
+        "contract"
+      ],
+      "steps": [
+        "运行 coordinate-probes 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "共享前缀计算顺序与逐点结果一致",
+      "failure": "前缀成本超过预算拒绝",
+      "verification": "python3 -m examples.workflows coordinate-probes"
+    },
+    {
+      "id": "conditioned",
+      "name": "部分固定输出降维链",
+      "entry": "examples.workflows.conditioned",
+      "module_ids": [
+        "sliceops",
+        "contract",
+        "matrix",
+        "entry"
+      ],
+      "steps": [
+        "运行 conditioned 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "部分固定输出降维链，全固定输出标量",
+      "failure": "轴或坐标越界拒绝",
+      "verification": "python3 -m examples.workflows conditioned"
+    },
+    {
+      "id": "weighted-marginal",
+      "name": "有符号权重按对应物理轴收缩",
+      "entry": "examples.workflows.weighted_marginal",
+      "module_ids": [
+        "marginal",
+        "core",
+        "sliceops",
+        "matrix"
+      ],
+      "steps": [
+        "运行 weighted-marginal 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "有符号权重按对应物理轴收缩",
+      "failure": "权重长度不匹配拒绝",
+      "verification": "python3 -m examples.workflows weighted-marginal"
+    },
+    {
+      "id": "gram-matrix",
+      "name": "局部 Gram 逐项对照稠密点积",
+      "entry": "examples.workflows.gram_matrix",
+      "module_ids": [
+        "gram",
+        "matrix",
+        "core",
+        "decompose"
+      ],
+      "steps": [
+        "运行 gram-matrix 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "局部 Gram 逐项对照稠密点积",
+      "failure": "超过 Gram 形状上限拒绝",
+      "verification": "python3 -m examples.workflows gram-matrix"
+    },
+    {
+      "id": "arithmetic",
+      "name": "精确链运算和稠密表达式一致",
+      "entry": "examples.workflows.arithmetic",
+      "module_ids": [
+        "addition",
+        "hadamard",
+        "inner",
+        "norm"
+      ],
+      "steps": [
+        "运行 arithmetic 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "精确链运算和稠密表达式一致",
+      "failure": "形状不匹配不能组合",
+      "verification": "python3 -m examples.workflows arithmetic"
+    },
+    {
+      "id": "rounded",
+      "name": "扩大连接秩后正交压缩并复查绝对误差",
+      "entry": "examples.workflows.rounded",
+      "module_ids": [
+        "sweep",
+        "rounding",
+        "right_cut",
+        "report",
+        "interchange"
+      ],
+      "steps": [
+        "运行 rounded 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "扩大连接秩后正交压缩并复查绝对误差",
+      "failure": "不能满足误差时保留未达成标志",
+      "verification": "python3 -m examples.workflows rounded"
+    },
+    {
+      "id": "reorder-and-read",
+      "name": "位置重排后分块读保持原坐标",
+      "entry": "examples.workflows.reorder_and_read",
+      "module_ids": [
+        "permute",
+        "dense",
+        "blocks",
+        "entry"
+      ],
+      "steps": [
+        "运行 reorder-and-read 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "位置重排后分块读保持原坐标",
+      "failure": "反转、空或越界块拒绝",
+      "verification": "python3 -m examples.workflows reorder-and-read"
+    },
+    {
+      "id": "zero-chain",
+      "name": "零张量保留合法边界秩",
+      "entry": "examples.workflows.zero_chain",
+      "module_ids": [
+        "decompose",
+        "rank",
+        "norm",
+        "materialize"
+      ],
+      "steps": [
+        "运行 zero-chain 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "零张量保留合法边界秩",
+      "failure": "不会将零误判为秩上限欠拟合",
+      "verification": "python3 -m examples.workflows zero-chain"
+    },
+    {
+      "id": "output-limit",
+      "name": "先以输出形状检查读块预算",
+      "entry": "examples.workflows.output_limit",
+      "module_ids": [
+        "blocks",
+        "materialize",
+        "axes",
+        "dense"
+      ],
+      "steps": [
+        "运行 output-limit 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "先以输出形状检查读块预算",
+      "failure": "超限拒绝重构",
+      "verification": "python3 -m examples.workflows output-limit"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "Jacobi 列旋转",
+      "矩阵转置分支",
+      "秩选择",
+      "截断合计",
+      "正交规范化",
+      "连接重压缩",
+      "稀疏坐标探测",
+      "签名边际",
+      "物理轴 Gram",
+      "链上块算术"
+    ]
+  }
+}

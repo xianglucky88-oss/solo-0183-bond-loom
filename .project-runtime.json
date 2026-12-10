@@ -1,0 +1,56 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q bondloom examples",
+  "workflow_checks": [
+    {
+      "workflow_id": "decomposition",
+      "command": "python3 -m examples.workflows decomposition"
+    },
+    {
+      "workflow_id": "hard-rank",
+      "command": "python3 -m examples.workflows hard-rank"
+    },
+    {
+      "workflow_id": "coordinate-probes",
+      "command": "python3 -m examples.workflows coordinate-probes"
+    },
+    {
+      "workflow_id": "conditioned",
+      "command": "python3 -m examples.workflows conditioned"
+    },
+    {
+      "workflow_id": "weighted-marginal",
+      "command": "python3 -m examples.workflows weighted-marginal"
+    },
+    {
+      "workflow_id": "gram-matrix",
+      "command": "python3 -m examples.workflows gram-matrix"
+    },
+    {
+      "workflow_id": "arithmetic",
+      "command": "python3 -m examples.workflows arithmetic"
+    },
+    {
+      "workflow_id": "rounded",
+      "command": "python3 -m examples.workflows rounded"
+    },
+    {
+      "workflow_id": "reorder-and-read",
+      "command": "python3 -m examples.workflows reorder-and-read"
+    },
+    {
+      "workflow_id": "zero-chain",
+      "command": "python3 -m examples.workflows zero-chain"
+    },
+    {
+      "workflow_id": "output-limit",
+      "command": "python3 -m examples.workflows output-limit"
+    }
+  ]
+}
