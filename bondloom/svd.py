@@ -10,9 +10,9 @@ class SVD:
     values: tuple[float, ...]
     vt: list
 
-def thin_svd(matrix):
+def thin_svd(matrix, max_side=64):
     m, n = len(matrix), len(matrix[0])
-    if min(m, n) > 64 or m * n > 131_072:
+    if min(m, n) > max_side or m * n > 131_072:
         raise ValueError('unfolding exceeds the exact local SVD budget')
     scale = max(abs(x) for row in matrix for x in row)
     if scale == 0:
