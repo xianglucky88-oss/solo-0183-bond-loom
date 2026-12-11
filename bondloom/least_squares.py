@@ -87,3 +87,22 @@ def solve_least_squares(operator, target, initial=None, *, rank_cap=8, rounding_
         gradient = _stable_norm(direction)
         records.append(LeastSquaresStep(size, gradient, point.ranks, step_size, trial.budget_used, rejected))
     return LeastSquares(point, 'iteration_limit', tuple(records))
+
+
+# Sparse, sharded observation extension of the rank-capped least-squares entry
+# point.  Re-exported here so callers can keep importing the least-squares module.
+from .observations import (  # noqa: E402
+    Observation, ObservationBatch, RecordEvidence, Evaluation,
+    normalize_observations, evaluate_records, derivative_at,
+)
+from .fitting import FitStep as SparseFitStep, FitResult, ObservationFitter, fit_observations  # noqa: E402
+from .federated import (  # noqa: E402
+    ObservationParty, Party, FederatedAggregator, Aggregator,
+    VerificationContribution, FitContribution, DerivativeContribution,
+    run_federated_fit,
+)
+
+solve_sparse_least_squares = fit_observations
+solve_observation_least_squares = fit_observations
+fit_sparse_observations = fit_observations
+

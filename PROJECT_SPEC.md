@@ -27,7 +27,10 @@
 | `bondloom/decompose.py` | Successive TT-SVD with a global Frobenius truncation budget. | compress |
 | `bondloom/dense.py` | Bounded dense input with validated, finite row-major entries. | Dense |
 | `bondloom/diagnostics.py` | Compare dense residual evidence with the truncation report. | audit |
+| `bondloom/distributed.py` | Facade for party/aggregator sharded fitting aliases. | FederatedAggregator, run_federated_fit |
 | `bondloom/entry.py` | Access an individual value without expanding unrelated coordinates. | value_at |
+| `bondloom/federated.py` | Parties return fit, verification and derivative contributions; the aggregator merges them in canonical identity order. | ObservationParty, FederatedAggregator, run_federated_fit |
+| `bondloom/fitting.py` | Deterministic rank-capped sparse weighted least squares with verified accepted steps, deadlines and trusted results. | FitStep, FitResult, fit_observations |
 | `bondloom/gram.py` | Physical-axis Gram contracts matching environments with one free axis. | axis_gram |
 | `bondloom/hadamard.py` | Pointwise product with Kronecker bonds and explicit allocation guard. | product_train |
 | `bondloom/inner.py` | Transfer matrices contract two trains without a dense tensor. | inner |
@@ -38,6 +41,7 @@
 | `bondloom/materialize.py` | Bound reconstruction independently of the compact train size. | materialize |
 | `bondloom/matrix.py` | Small real matrix products and reshaping for bond transforms. | rows, transpose, multiply, flat |
 | `bondloom/norm.py` | Inspect train norm and differences under consistent coordinates. | norm, distance |
+| `bondloom/observations.py` | Identity-bearing weighted sparse records, canonical full-batch loss, operator output slices and ambient derivatives. | Observation, evaluate_records, derivative_at, direction_train |
 | `bondloom/operator_algebra.py` | Contract operator bonds and physical channels without expanding global matrices. | adjoint, apply_operator, compose_operators, combine_operators |
 | `bondloom/operator_dense.py` | Import and export small matrices with explicit row-major axis ordering. | operator_entry, from_matrix, to_matrix |
 | `bondloom/operator_report.py` | Compression reports for operator algebra retain physical axis metadata. | OperatorCompression, round_operator |
@@ -51,6 +55,7 @@
 | `bondloom/right_cut.py` | Truncate a right-normalized core and return its left transfer. | cut_right |
 | `bondloom/rounding.py` | Recompress a train by alternating orthogonal normalization and right cuts. | round_train |
 | `bondloom/sliceops.py` | Fix coordinates using transfer matrices and close eliminated bonds. | condition |
+| `bondloom/sparse_least_squares.py` | Convenience facade re-exporting the sparse fitting engine and aliases. | fit_observations, Observation, FederatedAggregator |
 | `bondloom/svd.py` | Thin SVD work on the smaller side of a bounded unfolding. | SVD, thin_svd |
 | `bondloom/sweep.py` | Move the orthogonality center right by absorbing the local remainder. | left_normalize |
 | `bondloom/train.py` | Validated bond adjacency with unit boundary ranks. | Train |
